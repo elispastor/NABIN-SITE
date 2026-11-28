@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NABIN - Productos de Limpieza a Domicilio</title>
+    <style>
+        :root {
+            --azul: #0A4D68;
+            --azul-claro: #088395;
+            --blanco: #FFFFFF;
+            --gris-fondo: #F4F7F6;
+            --amarillo: #FFC107;
+            --texto: #333333;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--gris-fondo); color: var(--texto); padding-bottom: 70px; }
+
+        /* HEADER */
+        header { background: var(--azul); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        header h1 { font-size: 1.4rem; font-weight: 900; letter-spacing: 1px; }
+        header h1 span { color: var(--amarillo); }
+        .header-tag { font-size: 0.7rem; background: var(--amarillo); color: var(--azul); padding: 4px 8px; border-radius: 20px; font-weight: bold; }
+
+        /* HERO SECTION */
+        .hero { background: linear-gradient(135deg, var(--azul) 0%, var(--azul-claro) 100%); color: white; padding: 50px 20px; text-align: center; }
+        .hero h2 { font-size: 2rem; font-weight: 900; line-height: 1.2; margin-bottom: 15px; }
+        .hero h2 span { color: var(--amarillo); }
+        .hero p { font-size: 1.1rem; margin-bottom: 25px; color: #e0f2f1; max-width: 500px; margin-left: auto; margin-right: auto; }
+        .btn { display: inline-block; padding: 15px 30px; border-radius: 50px; font-weight: bold; font-size: 1.1rem; text-decoration: none; transition: 0.3s; margin: 10px 5px; width: 90%; max-width: 350px; }
+        .btn-primary { background: var(--amarillo); color: var(--azul); box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4); }
+        .btn-primary:hover { background: #e0a800; transform: scale(1.02); }
+        .btn-secondary { background: transparent; border: 2px solid white; color: white; }
+        .btn-secondary:hover { background: white; color: var(--azul); }
+
+        /* SECCIONES */
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .section-title { text-align: center; color: var(--azul); font-size: 1.6rem; font-weight: 900; margin: 40px 0 20px; }
+        .section-desc { text-align: center; color: #666; margin-bottom: 30px; font-size: 1rem; }
+
+        /* PROBLEMA / AGITACIÓN */
+        .problema-box { background: white; border-left: 5px solid #e74c3c; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .problema-box h3 { color: #e74c3c; margin-bottom: 10px; font-size: 1.2rem; }
+        .problema-box p { color: #555; line-height: 1.6; }
+
+        /* SOLUCIÓN */
+        .solucion-box { background: white; border-left: 5px solid var(--azul-claro); padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .solucion-box h3 { color: var(--azul); margin-bottom: 10px; font-size: 1.2rem; }
+        .solucion-box p { color: #555; line-height: 1.6; }
+
+        /* CATÁLOGO */
+        .grid-productos { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .card-producto { background: white; padding: 20px; border-radius: 10px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 4px solid var(--azul-claro); }
+        .card-producto h4 { color: var(--azul); margin-bottom: 5px; font-size: 1rem; }
+        .card-producto p { font-size: 0.85rem; color: #777; }
+
+        /* B2B */
+        .b2b-box { background: var(--azul); color: white; padding: 30px; border-radius: 15px; text-align: center; margin-top: 30px; box-shadow: 0 8px 20px rgba(10, 77, 104, 0.2); }
+        .b2b-box h3 { color: var(--amarillo); font-size: 1.5rem; margin-bottom: 15px; }
+        .b2b-box p { color: #e0f2f1; margin-bottom: 20px; line-height: 1.5; }
+
+        /* FOOTER */
+        footer { background: var(--azul); color: #ccc; text-align: center; padding: 20px; font-size: 0.8rem; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>NABIN<span>.</span></h1>
+        <span class="header-tag">Domicilio y Mayor</span>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h2>Tu hogar limpio,<br><span>sin salir de casa.</span></h2>
+        <p>Productos de limpieza de primera calidad. Te los llevamos hasta tu puerta.</p>
+        <a href="https://wa.me/584227159158?text=Hola,%20quiero%20hacer%20un%20pedido%20a%20domicilio%20de%20NABIN" class="btn btn-primary">🛒 Hacer mi Pedido a Domicilio</a>
+        <a href="#b2b" class="btn btn-secondary">Ver Opciones para Empresas</a>
+    </section>
+
+    <div class="container">
+
+        <!-- PROBLEMA -->
+        <h2 class="section-title">El Problema</h2>
+        <div class="problema-box">
+            <h3>¿Cansada de cargar frascos pesados?</h3>
+            <p>Ir al abasto, cargar bolsas, esperar cola... Tu tiempo y tu espalda valen mucho más. Sabemos lo agotador que es salir a buscar los productos de limpieza para tu casa.</p>
+        </div>
+
+        <!-- SOLUCIÓN -->
+        <h2 class="section-title">La Solución</h2>
+        <div class="solucion-box">
+            <h3>Nosotros lo hacemos por ti.</h3>
+            <p>Haz tu pedido desde tu teléfono. Te lo entregamos en la comodidad de tu hogar. <strong>Calidad de fábrica a precio justo.</strong> Sin filas, sin cargar peso, sin complicaciones.</p>
+        </div>
+
+        <!-- CATÁLOGO -->
+        <h2 class="section-title">Nuestros Productos</h2>
+        <p class="section-desc">Limpieza de primera para tu hogar.</p>
+        <div class="grid-productos">
+            <div class="card-producto"><h4>Cloro</h4><p>Desinfección profunda</p></div>
+            <div class="card-producto"><h4>Desinfectante</h4><p>Aroma duradero</p></div>
+            <div class="card-producto"><h4>Lavaplatos</h4><p>Rinde más</p></div>
+            <div class="card-producto"><h4>Suavizante</h4><p>Cuidado de telas</p></div>
+        </div>
+
+        <!-- B2B -->
+        <div class="b2b-box" id="b2b">
+            <h3>Suministro al Mayor para tu Empresa</h3>
+            <p>¿Tienes un edificio, clínica o restaurante? Te surtimos bidones de 20L y 50L directamente desde la fábrica. Precios especiales y facturación.</p>
+            <a href="https://wa.me/584227159158?text=Hola,%20quiero%20una%20cotización%20al%20mayor%20para%20mi%20empresa" class="btn btn-primary" style="background: white; color: var(--azul);">📞 Solicitar Cotización al Mayor</a>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>NABIN - Calidad que se ve, limpieza que se siente.</p>
+        <p>© 2026</p>
+    </footer>
+
+</body>
+</html>
