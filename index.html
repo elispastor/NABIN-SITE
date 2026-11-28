@@ -22,15 +22,36 @@
         header h1 span { color: var(--amarillo); }
         .header-tag { font-size: 0.7rem; background: var(--amarillo); color: var(--azul); padding: 4px 8px; border-radius: 20px; font-weight: bold; }
 
-        /* HERO SECTION */
-        .hero { background: linear-gradient(135deg, var(--azul) 0%, var(--azul-claro) 100%); color: white; padding: 50px 20px; text-align: center; }
-        .hero h2 { font-size: 2rem; font-weight: 900; line-height: 1.2; margin-bottom: 15px; }
+        /* HERO CON IMAGEN DE FONDO */
+        .hero { 
+            position: relative;
+            color: white; 
+            padding: 80px 20px; 
+            text-align: center; 
+            /* Aquí llamamos a tu portada.jpg */
+            background-image: url('portada.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        /* Capa oscura para que el texto se lea bien sobre la foto */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(10, 77, 104, 0.75); /* Azul oscuro transparente */
+            z-index: 1;
+        }
+        .hero-content { position: relative; z-index: 2; }
+        
+        .hero h2 { font-size: 2.2rem; font-weight: 900; line-height: 1.2; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
         .hero h2 span { color: var(--amarillo); }
-        .hero p { font-size: 1.1rem; margin-bottom: 25px; color: #e0f2f1; max-width: 500px; margin-left: auto; margin-right: auto; }
+        .hero p { font-size: 1.1rem; margin-bottom: 25px; color: #e0f2f1; max-width: 500px; margin-left: auto; margin-right: auto; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+        
         .btn { display: inline-block; padding: 15px 30px; border-radius: 50px; font-weight: bold; font-size: 1.1rem; text-decoration: none; transition: 0.3s; margin: 10px 5px; width: 90%; max-width: 350px; }
         .btn-primary { background: var(--amarillo); color: var(--azul); box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4); }
         .btn-primary:hover { background: #e0a800; transform: scale(1.02); }
-        .btn-secondary { background: transparent; border: 2px solid white; color: white; }
+        .btn-secondary { background: rgba(255,255,255,0.2); border: 2px solid white; color: white; backdrop-filter: blur(5px); }
         .btn-secondary:hover { background: white; color: var(--azul); }
 
         /* SECCIONES */
@@ -71,12 +92,14 @@
         <span class="header-tag">Domicilio y Mayor</span>
     </header>
 
-    <!-- HERO -->
+    <!-- HERO CON LA PORTADA -->
     <section class="hero">
-        <h2>Tu hogar limpio,<br><span>sin salir de casa.</span></h2>
-        <p>Productos de limpieza de primera calidad. Te los llevamos hasta tu puerta.</p>
-        <a href="https://wa.me/584227159158?text=Hola,%20quiero%20hacer%20un%20pedido%20a%20domicilio%20de%20NABIN" class="btn btn-primary">🛒 Hacer mi Pedido a Domicilio</a>
-        <a href="#b2b" class="btn btn-secondary">Ver Opciones para Empresas</a>
+        <div class="hero-content">
+            <h2>Tu hogar limpio,<br><span>sin salir de casa.</span></h2>
+            <p>Productos de limpieza de primera calidad. Te los llevamos hasta tu puerta.</p>
+            <a href="https://wa.me/584227159158?text=Hola,%20quiero%20hacer%20un%20pedido%20a%20domicilio%20de%20NABIN" class="btn btn-primary">🛒 Hacer mi Pedido a Domicilio</a>
+            <a href="#b2b" class="btn btn-secondary">Ver Opciones para Empresas</a>
+        </div>
     </section>
 
     <div class="container">
