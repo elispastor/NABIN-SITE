@@ -3,145 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NABIN - Productos de Limpieza a Domicilio</title>
+    <title>NABIN - Limpieza que se siente</title>
     <style>
-        :root {
-            --azul: #0A4D68;
-            --azul-claro: #088395;
-            --blanco: #FFFFFF;
-            --gris-fondo: #F4F7F6;
-            --amarillo: #FFC107;
-            --texto: #333333;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--gris-fondo); color: var(--texto); padding-bottom: 70px; }
+        :root { --azul: #0A4D68; --amarillo: #FFC107; --blanco: #FFF; --gris: #F4F7F6; --texto: #333; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--gris); color: var(--texto); }
 
-        /* HEADER */
-        header { background: var(--azul); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        header h1 { font-size: 1.4rem; font-weight: 900; letter-spacing: 1px; }
-        header h1 span { color: var(--amarillo); }
-        .header-tag { font-size: 0.7rem; background: var(--amarillo); color: var(--azul); padding: 4px 8px; border-radius: 20px; font-weight: bold; }
-
-        /* HERO CON IMAGEN DE FONDO */
-        .hero { 
-            position: relative;
-            color: white; 
-            padding: 80px 20px; 
-            text-align: center; 
-            /* Aquí llamamos a tu portada.jpg */
-            background-image: url('portada.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
-        /* Capa oscura para que el texto se lea bien sobre la foto */
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(10, 77, 104, 0.75); /* Azul oscuro transparente */
-            z-index: 1;
-        }
-        .hero-content { position: relative; z-index: 2; }
+        /* MENÚ HAMBURGUESA IMPACTANTE */
+        header { background: var(--azul); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: 1px; }
+        .logo span { color: var(--amarillo); }
+        .menu-btn { font-size: 2rem; cursor: pointer; background: none; border: none; color: white; display: block; }
         
-        .hero h2 { font-size: 2.2rem; font-weight: 900; line-height: 1.2; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        .hero h2 span { color: var(--amarillo); }
-        .hero p { font-size: 1.1rem; margin-bottom: 25px; color: #e0f2f1; max-width: 500px; margin-left: auto; margin-right: auto; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
-        
-        .btn { display: inline-block; padding: 15px 30px; border-radius: 50px; font-weight: bold; font-size: 1.1rem; text-decoration: none; transition: 0.3s; margin: 10px 5px; width: 90%; max-width: 350px; }
-        .btn-primary { background: var(--amarillo); color: var(--azul); box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4); }
-        .btn-primary:hover { background: #e0a800; transform: scale(1.02); }
-        .btn-secondary { background: rgba(255,255,255,0.2); border: 2px solid white; color: white; backdrop-filter: blur(5px); }
-        .btn-secondary:hover { background: white; color: var(--azul); }
+        /* Menú desplegable */
+        .nav-menu { display: none; position: absolute; top: 60px; left: 0; width: 100%; background: var(--azul); flex-direction: column; text-align: center; padding: 20px 0; box-shadow: 0 5px 10px rgba(0,0,0,0.3); }
+        .nav-menu a { color: white; text-decoration: none; padding: 15px; font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .nav-menu.active { display: flex; }
 
-        /* SECCIONES */
+        /* PORTADA IMPACTANTE */
+        .portada { width: 100%; height: auto; display: block; max-height: 70vh; object-fit: cover; }
+
+        /* CARRUSEL DE AMBIENTES */
+        .carrusel-container { position: relative; max-width: 100%; overflow: hidden; background: #000; }
+        .carrusel-slide { display: none; width: 100%; height: 350px; object-fit: cover; }
+        .carrusel-slide.active { display: block; animation: fade 1s; }
+        @keyframes fade { from { opacity: 0.4; } to { opacity: 1; } }
+        .carrusel-titulo { position: absolute; bottom: 20px; left: 20px; color: white; font-size: 1.5rem; font-weight: 900; text-shadow: 2px 2px 5px rgba(0,0,0,0.8); z-index: 2; }
+
+        /* RESTO DE SECCIONES (Mantenemos la estructura) */
         .container { max-width: 800px; margin: 0 auto; padding: 20px; }
         .section-title { text-align: center; color: var(--azul); font-size: 1.6rem; font-weight: 900; margin: 40px 0 20px; }
-        .section-desc { text-align: center; color: #666; margin-bottom: 30px; font-size: 1rem; }
-
-        /* PROBLEMA / AGITACIÓN */
-        .problema-box { background: white; border-left: 5px solid #e74c3c; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
-        .problema-box h3 { color: #e74c3c; margin-bottom: 10px; font-size: 1.2rem; }
-        .problema-box p { color: #555; line-height: 1.6; }
-
-        /* SOLUCIÓN */
-        .solucion-box { background: white; border-left: 5px solid var(--azul-claro); padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
-        .solucion-box h3 { color: var(--azul); margin-bottom: 10px; font-size: 1.2rem; }
-        .solucion-box p { color: #555; line-height: 1.6; }
-
-        /* CATÁLOGO */
+        .problema-box, .solucion-box { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .problema-box { border-left: 5px solid #e74c3c; }
+        .solucion-box { border-left: 5px solid var(--azul); }
         .grid-productos { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .card-producto { background: white; padding: 20px; border-radius: 10px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 4px solid var(--azul-claro); }
-        .card-producto h4 { color: var(--azul); margin-bottom: 5px; font-size: 1rem; }
-        .card-producto p { font-size: 0.85rem; color: #777; }
-
-        /* B2B */
-        .b2b-box { background: var(--azul); color: white; padding: 30px; border-radius: 15px; text-align: center; margin-top: 30px; box-shadow: 0 8px 20px rgba(10, 77, 104, 0.2); }
-        .b2b-box h3 { color: var(--amarillo); font-size: 1.5rem; margin-bottom: 15px; }
-        .b2b-box p { color: #e0f2f1; margin-bottom: 20px; line-height: 1.5; }
-
-        /* FOOTER */
+        .card-producto { background: white; padding: 20px; border-radius: 10px; text-align: center; border-top: 4px solid var(--amarillo); }
+        .b2b-box { background: var(--azul); color: white; padding: 30px; border-radius: 15px; text-align: center; margin-top: 30px; }
+        .btn { display: block; width: 90%; max-width: 350px; margin: 15px auto; padding: 15px; border-radius: 50px; font-weight: bold; text-decoration: none; text-align: center; }
+        .btn-primary { background: var(--amarillo); color: var(--azul); }
+        .btn-secondary { background: transparent; border: 2px solid white; color: white; }
         footer { background: var(--azul); color: #ccc; text-align: center; padding: 20px; font-size: 0.8rem; margin-top: 40px; }
     </style>
 </head>
 <body>
 
-    <!-- HEADER -->
     <header>
-        <h1>NABIN<span>.</span></h1>
-        <span class="header-tag">Domicilio y Mayor</span>
+        <div class="logo">NABIN<span>.</span></div>
+        <button class="menu-btn" onclick="document.querySelector('.nav-menu').classList.toggle('active')">☰</button>
+        <nav class="nav-menu">
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Productos</a>
+            <a href="#b2b">Empresas</a>
+            <a href="https://wa.me/584227159158">Contacto</a>
+        </nav>
     </header>
 
-    <!-- HERO CON LA PORTADA -->
-    <section class="hero">
-        <div class="hero-content">
-            <h2>Tu hogar limpio,<br><span>sin salir de casa.</span></h2>
-            <p>Productos de limpieza de primera calidad. Te los llevamos hasta tu puerta.</p>
-            <a href="https://wa.me/584227159158?text=Hola,%20quiero%20hacer%20un%20pedido%20a%20domicilio%20de%20NABIN" class="btn btn-primary">🛒 Hacer mi Pedido a Domicilio</a>
-            <a href="#b2b" class="btn btn-secondary">Ver Opciones para Empresas</a>
-        </div>
-    </section>
+    <!-- PORTADA (La que pediste) -->
+    <img src="portada-nabin.jpg" alt="NABIN Limpieza" class="portada" id="inicio">
 
-    <div class="container">
-
-        <!-- PROBLEMA -->
-        <h2 class="section-title">El Problema</h2>
-        <div class="problema-box">
-            <h3>¿Cansada de cargar frascos pesados?</h3>
-            <p>Ir al abasto, cargar bolsas, esperar cola... Tu tiempo y tu espalda valen mucho más. Sabemos lo agotador que es salir a buscar los productos de limpieza para tu casa.</p>
-        </div>
-
-        <!-- SOLUCIÓN -->
-        <h2 class="section-title">La Solución</h2>
-        <div class="solucion-box">
-            <h3>Nosotros lo hacemos por ti.</h3>
-            <p>Haz tu pedido desde tu teléfono. Te lo entregamos en la comodidad de tu hogar. <strong>Calidad de fábrica a precio justo.</strong> Sin filas, sin cargar peso, sin complicaciones.</p>
-        </div>
-
-        <!-- CATÁLOGO -->
-        <h2 class="section-title">Nuestros Productos</h2>
-        <p class="section-desc">Limpieza de primera para tu hogar.</p>
-        <div class="grid-productos">
-            <div class="card-producto"><h4>Cloro</h4><p>Desinfección profunda</p></div>
-            <div class="card-producto"><h4>Desinfectante</h4><p>Aroma duradero</p></div>
-            <div class="card-producto"><h4>Lavaplatos</h4><p>Rinde más</p></div>
-            <div class="card-producto"><h4>Suavizante</h4><p>Cuidado de telas</p></div>
-        </div>
-
-        <!-- B2B -->
-        <div class="b2b-box" id="b2b">
-            <h3>Suministro al Mayor para tu Empresa</h3>
-            <p>¿Tienes un edificio, clínica o restaurante? Te surtimos bidones de 20L y 50L directamente desde la fábrica. Precios especiales y facturación.</p>
-            <a href="https://wa.me/584227159158?text=Hola,%20quiero%20una%20cotización%20al%20mayor%20para%20mi%20empresa" class="btn btn-primary" style="background: white; color: var(--azul);">📞 Solicitar Cotización al Mayor</a>
-        </div>
-
+    <!-- CARRUSEL DE AMBIENTES -->
+    <div class="carrusel-container">
+        <div class="carrusel-titulo" id="carrusel-titulo">Hogares impecables</div>
+        <!-- Asegúrate de subir estas 3 fotos a tu GitHub con estos nombres exactos -->
+        <img class="carrusel-slide active" src="ambiente-casa.jpg" alt="Casa limpia">
+        <img class="carrusel-slide" src="ambiente-clinica.jpg" alt="Clínica limpia">
+        <img class="carrusel-slide" src="ambiente-negocio.jpg" alt="Negocio limpio">
     </div>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>NABIN - Calidad que se ve, limpieza que se siente.</p>
-        <p>© 2026</p>
-    </footer>
+    <div class="container">
+        <h2 class="section-title">La Solución NABIN</h2>
+        <div class="solucion-box">
+            <h3>Nosotros lo hacemos por ti.</h3>
+            <p>Haz tu pedido desde tu teléfono. Te lo entregamos en la comodidad de tu hogar. Calidad de fábrica a precio justo.</p>
+        </div>
 
+        <h2 class="section-title" id="productos">Nuestros Productos</h2>
+        <div class="grid-productos">
+            <div class="card-producto"><h4>Cloro</h4></div>
+            <div class="card-producto"><h4>Desinfectante</h4></div>
+            <div class="card-producto"><h4>Lavaplatos</h4></div>
+            <div class="card-producto"><h4>Suavizante</h4></div>
+        </div>
+
+        <div class="b2b-box" id="b2b">
+            <h3>Suministro al Mayor</h3>
+            <p>Bidones de 20L y 50L para clínicas, restaurantes y consorcios.</p>
+            <a href="https://wa.me/584227159158?text=Quiero%20cotizacion%20al%20mayor" class="btn btn-primary">📞 Cotizar al Mayor</a>
+        </div>
+    </div>
+
+    <footer>NABIN - Calidad que se ve, limpieza que se siente.</footer>
+
+    <script>
+        // Lógica del Carrusel
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.carrusel-slide');
+        const titulos = ["Hogares impecables", "Clínicas y Hospitales", "Negocios y Oficinas"];
+        const tituloElement = document.getElementById('carrusel-titulo');
+
+        function showSlides() {
+            slides.forEach(s => s.classList.remove('active'));
+            slideIndex++;
+            if (slideIndex >= slides.length) { slideIndex = 0; }
+            slides[slideIndex].classList.add('active');
+            tituloElement.innerText = titulos[slideIndex];
+        }
+        setInterval(showSlides, 3000); // Cambia cada 3 segundos
+    </script>
 </body>
 </html>
